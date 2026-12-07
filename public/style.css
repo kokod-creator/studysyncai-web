@@ -1,0 +1,291 @@
+
+/* WHOLE WEBSITE */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f5;
+    color: #20352d;
+}
+
+
+/* HEADER */
+
+header {
+    background-color: #315b48;
+    color: white;
+    padding: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.brand span {
+    color: #c6f0d3;
+}
+
+
+/* MAIN PAGE */
+
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+h3 {
+    font-size: 16px;
+}
+
+p {
+    line-height: 1.5;
+}
+
+
+/* WHITE CARDS */
+
+.card {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+}
+
+
+/* LOGIN BOX */
+
+.auth-card {
+    max-width: 450px;
+    margin: 60px auto;
+}
+
+
+/* TWO-COLUMN LAYOUT */
+
+.columns {
+    display: flex;
+    gap: 20px;
+}
+
+.columns .card {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* INPUTS */
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border: 1px solid #bbbbbb;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+
+/* BUTTONS */
+
+button {
+    background-color: #315b48;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #244636;
+}
+
+button:disabled {
+    background-color: #aaaaaa;
+    cursor: not-allowed;
+}
+
+.small {
+    padding: 6px 10px;
+}
+
+.secondary {
+    background-color: #e6eee8;
+    color: #234a36;
+}
+
+.secondary:hover {
+    background-color: #d7e4da;
+}
+
+
+/* BUTTON GROUPS */
+
+.switch, .button-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* LISTS */
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    padding: 12px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.list-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* MESSAGES */
+
+.message {
+    color: #9a4a21;
+    margin-top: 15px;
+}
+
+
+/* AI OUTPUT */
+
+#ai-output {
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+
+/* FORMATTED STUDY GUIDE */
+
+.study-guide {
+    line-height: 1.6;
+    white-space: normal;
+}
+
+.study-guide h1,
+.study-guide h2,
+.study-guide h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.study-guide p {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.study-guide ul {
+    list-style-type: disc;
+    padding-left: 25px;
+}
+
+.study-guide ol {
+    list-style-type: decimal;
+    padding-left: 25px;
+}
+
+.study-guide li {
+    border: none;
+    padding: 4px;
+}
+
+
+/* QUIZ QUESTIONS */
+
+.question {
+    background-color: #f6faf7;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.choice {
+    display: block;
+    font-weight: normal;
+}
+
+.choice input {
+    display: inline;
+    width: auto;
+    margin-right: 10px;
+}
+
+.result {
+    background-color: #e7f2e9;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: gray;
+    font-size: 13px;
+}
+
+
+/* MOBILE AND SMALL SCREENS */
+
+@media (max-width: 720px) {
+
+    .columns {
+        display: block;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+}
+
+
+/* HIDE ELEMENTS */
+
+[hidden] {
+    display: none !important;
+}

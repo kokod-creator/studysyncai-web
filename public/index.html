@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudySync AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Format AI study guides -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js" defer></script>
+
+    <!-- Our JavaScript -->
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="brand">
+            📚 StudySync <span>AI</span>
+        </div>
+
+        <div id="account">
+            <span id="welcome"></span>
+            <button id="logout" class="small" hidden>
+                Sign out
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- LOGIN AND SIGNUP -->
+        <section id="auth" class="card auth-card">
+
+            <h1>Welcome to StudySync AI</h1>
+            <p>Keep your study materials organized and learn with AI.</p>
+
+            <div class="switch">
+                <button id="login-tab">Sign in</button>
+                <button id="signup-tab">Create account</button>
+            </div>
+
+            <form id="auth-form">
+
+                <label id="username-label">
+                    Username or email
+                    <input id="username" required>
+                </label>
+
+                <label id="email-label" hidden>
+                    Email
+                    <input id="email" type="email">
+                </label>
+
+                <label>
+                    Password
+                    <input id="password" type="password" required>
+                </label>
+
+                <button id="auth-submit" type="submit">
+                    Sign in
+                </button>
+
+            </form>
+
+            <p id="auth-message" class="message"></p>
+
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" hidden>
+
+            <div class="intro">
+                <h1>Your Study Dashboard</h1>
+                <p>
+                    Organize your courses, save notes,
+                    and generate study guides or quizzes.
+                </p>
+            </div>
+
+            <div class="columns">
+
+                <!-- COURSES -->
+                <section class="card">
+                    <h2>1. My Courses</h2>
+
+                    <form id="course-form">
+                        <label>
+                            Course Name
+                            <input id="course-name"
+                                   maxlength="100"
+                                   placeholder="Example: Biology"
+                                   required>
+                        </label>
+
+                        <button type="submit">Add Course</button>
+                    </form>
+
+                    <ul id="course-list"></ul>
+                </section>
+
+                <!-- STUDY MATERIALS -->
+                <section class="card">
+                    <h2>2. Study Material</h2>
+
+                    <form id="material-form">
+
+                        <label>
+                            Choose Course
+                            <select id="material-course" required></select>
+                        </label>
+
+                        <label>
+                            Material Title
+                            <input id="material-title"
+                                   maxlength="120"
+                                   placeholder="Example: Chapter 3"
+                                   required>
+                        </label>
+
+                        <label>
+                            Paste Your Notes
+                            <textarea id="material-notes"
+                                      rows="6"
+                                      maxlength="12000"
+                                      placeholder="Paste your study notes"
+                                      required></textarea>
+                        </label>
+
+                        <button type="submit">Save Material</button>
+                    </form>
+
+                    <h3>Saved Materials</h3>
+                    <ul id="material-list"></ul>
+                </section>
+
+            </div>
+
+            <!-- AI STUDY ASSISTANT -->
+            <section class="card">
+
+                <h2>3. AI Study Assistant</h2>
+
+                <label>
+                    Choose Study Material
+                    <select id="ai-material"></select>
+                </label>
+
+                <div class="button-row">
+
+                    <button id="summary-btn">
+                        Generate Study Guide
+                    </button>
+
+                    <button id="quiz-btn">
+                        Generate 3-Question Quiz
+                    </button>
+
+                </div>
+
+                <p id="ai-message" class="message"></p>
+
+                <div id="ai-output"></div>
+
+            </section>
+
+            <!-- HISTORY AND SCORES -->
+            <div class="columns">
+
+                <section class="card">
+                    <h2>Saved AI History</h2>
+                    <ul id="history-list"></ul>
+                </section>
+
+                <section class="card">
+                    <h2>Quiz Progress</h2>
+                    <ul id="scores-list"></ul>
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        StudySync AI — Student Study Application
+    </footer>
+
+</body>
+</html>
