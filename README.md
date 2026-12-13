@@ -1,160 +1,251 @@
-
 # StudySync AI - Web Edition
 
 ## Project Description
 
-StudySync AI is a full-stack web application designed
-to help students organize their study materials and
-prepare for exams using artificial intelligence.
+StudySync AI is a website I created to help students stay organized and study for their classes. Students can make an account, add their courses, save notes, and use AI to create study guides and practice quizzes.
 
-Students can create accounts, organize courses, save
-notes, generate study guides, take AI-generated quizzes,
-and track their quiz scores.
+The goal of this project is to make studying easier by having everything in one place instead of using different websites or apps. Students can also keep track of their quiz scores and go back to study materials they have already created.
 
 ## Features
 
-- User signup and login
-- Secure password hashing
-- Personal student dashboard
+- Create an account and log in
+- Student dashboard
 - Add and delete courses
 - Save and delete study materials
-- Generate AI study guides
-- Generate multiple-choice quizzes
-- Grade quizzes automatically
-- Save previously generated AI content
-- Track quiz scores
-- Sign out
+- Generate study guides using AI
+- Create multiple-choice quizzes from notes
+- Automatically grade quizzes
+- Save AI-generated study guides and quizzes
+- Keep track of quiz scores
+- Log out of the account
+
+## Technologies Used
 
 ### Frontend
+
 - HTML
 - CSS
 - JavaScript
 
+These are used to create the pages, style the website, and make buttons and other features work.
+
 ### Backend
+
 - Node.js
-- Express
+- Express.js
+
+These are used to run the server and handle requests from the website.
 
 ### Database
-- PostgreSQL hosted by Neon
 
-### Artificial Intelligence
+- PostgreSQL (Neon)
+
+The database stores user accounts, courses, notes, generated content, and quiz scores.
+
+### AI
+
 - Google Gemini API
 
-### Authentication
+Gemini is used to generate study guides and quizzes based on the notes students upload.
+
+### Login Security
+
 - bcryptjs
-- JSON Web Tokens
+- JSON Web Tokens (JWT)
 - HTTP-only cookies
 
-## How to Run the Project
+These help protect passwords and manage user logins.
+
+## How to Run the Project (If running locally)
 
 1. Install Node.js version 20 or newer.
-2. Open the project folder in VS Code.
-3. Open Terminal.
-4. Run npm install.
-5. Set up a PostgreSQL database.
-6. Add DATABASE_URL to the .env file.
-7. Add JWT_SECRET to the .env file.
-8. Add GEMINI_API_KEY to the .env file.
-9. Set GEMINI_MODEL to an available Gemini model.
-10. Run npm start.
-11. Open http://localhost:3000 in a browser.
+2. Open the project folder in any code editor, ex: VS Code or IntelliJ.
+3. Open the terminal in the project folder.
+4. Run `npm install` to install the required packages.
+5. Set up a PostgreSQL database:
+   - Go to Neon and create a free account.
+   - Create a new database project.
+   - Copy the database connection string provided by Neon.
+6. Create a `.env` file in the main project folder.
+7. Add the following settings to the `.env` file:
+   - `DATABASE_URL`
+   - `JWT_SECRET`
+   - `GEMINI_API_KEY`
+   - `GEMINI_MODEL`
+8. Set `GEMINI_MODEL` to an available Gemini model.
+9. Run `npm start` to start the server.
+10. Open `http://localhost:3000` in a browser.
+
+## How Information Is Stored
+
+StudySync AI uses five database tables to save information.
 
 ### Users
-- id
-- username
-- email
-- password_hash
+
+Stores information about registered users.
+
+- `id`
+- `username`
+- `email`
+- `password_hash`
 
 ### Courses
-- id
-- user_id
-- name
-- created_at
+
+Stores the courses created by each user.
+
+- `id`
+- `user_id`
+- `name`
+- `created_at`
 
 ### Materials
-- id
-- user_id
-- course_id
-- title
-- notes
-- created_at
+
+Stores study notes and materials added by users.
+
+- `id`
+- `user_id`
+- `course_id`
+- `title`
+- `notes`
+- `created_at`
 
 ### AI Results
-- id
-- user_id
-- material_id
-- kind
-- content
-- created_at
+
+Stores study guides and quizzes created using Gemini.
+
+- `id`
+- `user_id`
+- `material_id`
+- `kind`
+- `content`
+- `created_at`
 
 ### Quiz Scores
-- id
-- user_id
-- material_id
-- correct
-- total
-- created_at
 
-## Gemini API
+Stores quiz results so students can track their progress.
 
-StudySync AI uses Google's Gemini API.
+- `id`
+- `user_id`
+- `material_id`
+- `correct`
+- `total`
+- `created_at`
 
-The server sends saved study notes to Gemini and
-requests a study guide or a multiple-choice quiz.
+## How the Gemini API Works
 
-Study guides are displayed with formatted headings,
-bold text, paragraphs, and lists.
+StudySync AI uses Google's Gemini API to create study materials.
 
-Quiz responses are parsed from JSON and checked to
-make sure they contain questions, choices, correct
-answers, and explanations.
+When a student saves notes, they can choose to generate a study guide or quiz. The server sends the notes to Gemini, which creates content based on the information provided.
+
+Study guides are displayed with headings, paragraphs, and lists to make them easier to read.
+
+For quizzes, Gemini returns questions, answer choices, correct answers, and explanations. The application checks the response before displaying the quiz.
+
+After completing a quiz, students receive a score that can be saved to their account.
 
 ## Test Account
 
-Username: test
-Password: test
+A test account is included for anyone who wants to try the website without created an account.
 
-The test account is for instructor evaluation only.
+**Username:** `test`  
+**Password:** `test`
 
-To create the test account, run:
+The test account is already set up on the deployed website.
 
-npm run seed-test
+## How to Test StudySync AI
 
-The database tables must already exist before running
-this command.
+You can use your own notes or follow the example below to test out the website's features.
 
-## Meaningfulness
+**You can use the practice notes labled as: 
 
-StudySync AI offers students more than a basic
-AI chatbot.
+Course: Name of your choice
 
-Students can:
-- Organize their study materials by course
-- Create study guides from their own notes
-- Test themselves using generated quizzes
-- Review previous AI content
-- Track quiz scores over time
+Material Title: Name of your choice
 
-The application combines organization, AI assistance,
-practice quizzes, and saved progress in one location.
+Notes: [Practice Notes](TESTING.md)
+
+**Live Website:** https://studysyncai-web.onrender.com
+
+### Step 1: Log In
+
+1. Open the live website using the link above.
+2. Enter the test account information:
+   - Username: `test`
+   - Password: `test`
+3. Log in to access the student dashboard.
+
+### Step 2: Create a Course
+
+1. Create a new course.
+2. Name the course **Test Course**.
+3. Save the course.
+
+If Test Course already exists in the test account, it can be reused.
+
+### Step 3: Add Study Material
+
+1. Open Test Course.
+2. Add a new study material.
+3. Enter the following title:
+
+**Introduction to StudySync AI**
+
+4. Enter these sample notes:
+
+Notes: [Practice Notes](TESTING.md)
+
+5. Click **Save Material**.
+
+You may also use notes from another subject instead of the example.
+
+### Step 4: Generate a Study Guide
+
+1. Find the **Choose Study Material** section.
+2. Select the saved study material.
+3. Click **Generate Study Guide**.
+4. Review the study guide created using Gemini.
+
+### Step 5: Generate and Complete a Quiz
+
+1. Select the saved study material.
+2. Click **Generate Quiz**.
+3. Answer the multiple-choice questions.
+4. Submit the quiz to check the answers.
+5. Review the score, correct answers, and explanations.
+
+### Step 6: View Saved Results
+
+The dashboard includes saved AI history where users can review previously generated study guides and quizzes.
+
+Users can also view their quiz scores to track their progress.
+
+## Why I Created StudySync AI
+
+I wanted to create something that would actually be useful for students.
+
+Instead of just having a basic AI chatbot, StudySync AI lets students organize their courses and notes, turn their own materials into study guides, and practice with quizzes.
+
+Students can also save their work and track their scores, which makes it easier to see how they're doing.
+
+The main idea is to combine studying, organization, and AI into one website.
 
 ## Deployment
 
-The application requires a Node.js hosting service
-and a PostgreSQL database.
+StudySync AI is hosted on Render and uses a PostgreSQL database hosted on Neon.
 
-GitHub Repository:
-ADD YOUR GITHUB REPOSITORY URL HERE
+**GitHub Repository:**  
+https://github.com/kokod-creator/studysyncai-web.git
 
-Deployed Application:
-ADD YOUR LIVE WEBSITE URL HERE
+**Live Website:**  
+https://studysyncai-web.onrender.com
+
+The website can be accessed through a browser without installing anything.
+
+Because the application uses Render's free hosting plan, the server may take a little longer to load after a period of inactivity.
 
 ## Important Notes
 
-The app uses AI-generated information, which may
-occasionally be inaccurate.
-
-Users should review generated study materials for
-accuracy.
-
-The .env file must not be uploaded to GitHub.
+- AI-generated answers are not always correct, so students should check their study materials.
+- Passwords are stored using hashing rather than plain text.
+- The `.env` file contains private information and should not be shared or uploaded to GitHub.
+- The application requires an internet connection for AI features.
